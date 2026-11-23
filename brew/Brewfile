@@ -1,5 +1,9 @@
 tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae"
+tap "mongodb/brew", trusted: true
 tap "nikitabobko/tap"
+tap "saffsanity/sill"
+# Official Amazon AWS command-line interface
+brew "awscli"
 # Dependency manager for Cocoa projects
 brew "cocoapods"
 # General-purpose scripting language
@@ -14,16 +18,22 @@ brew "figlet"
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Customizable window borders (used with AeroSpace)
+brew "felixkratz/formulae/borders"
 # Quickly rewrite git repository history
 brew "git-filter-repo"
-# NCurses Disk Usage
-brew "ncdu"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# NCurses Disk Usage
+brew "ncdu"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
+# Generic machine emulator and virtualizer
+brew "qemu"
 # Tools for and transforming and inspecting PDF files
 brew "qpdf"
+# GNU compiler collection for riscv64-elf
+brew "riscv64-elf-gcc"
 # Command-line tool to customize Spotify client
 brew "spicetify-cli"
 # Cross-shell prompt for astronauts
@@ -32,19 +42,23 @@ brew "starship"
 brew "stow"
 # JavaScript package manager
 brew "yarn"
-cask "aerospace"
+# High-performance, schema-free, document-oriented database
+brew "mongodb/brew/mongodb-community"
+cask "nikitabobko/tap/aerospace"
 # Chromium based browser
 cask "arc"
 cask "font-hack-nerd-font"
 cask "font-jetbrains-mono"
 # Orchestrates virtual Ubuntu instances
 cask "multipass"
-# Knowledge base that works on top of a local folder of plain text Markdown files
-cask "obsidian"
 # Control your tools with a few keystrokes
 cask "raycast"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
+# Streams windows to an iPhone or iPad with touch, Pencil and keyboard control
+cask "saffsanity/sill/sill", trusted: true
+# Menu bar toolkit with keep-awake, system monitor and volume mixer
+cask "vorssaint"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
 vscode "angular.ng-template"
@@ -58,6 +72,10 @@ vscode "johnpapa.angular2"
 vscode "johnpapa.vscode-peacock"
 vscode "mechatroner.rainbow-csv"
 vscode "mikestead.dotenv"
+vscode "ms-dotnettools.csdevkit"
+vscode "ms-dotnettools.csharp"
+vscode "ms-dotnettools.upgrade-agent"
+vscode "ms-dotnettools.vscode-dotnet-runtime"
 vscode "ms-python.debugpy"
 vscode "ms-python.python"
 vscode "ms-python.vscode-pylance"
@@ -81,10 +99,10 @@ vscode "vscjava.vscode-java-debug"
 vscode "vscjava.vscode-java-dependency"
 vscode "vscjava.vscode-java-pack"
 vscode "vscjava.vscode-java-test"
-vscode "vscjava.vscode-java-upgrade"
 vscode "vscjava.vscode-maven"
 npm "@angular/cli"
 npm "@anthropic-ai/claude-code"
 npm "@expo/ngrok"
+npm "@opencode/cli"
 npm "corepack"
 npm "pnpm"
