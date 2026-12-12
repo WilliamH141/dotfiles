@@ -98,8 +98,8 @@ config.keys = {
       end),
     } },
 
-  -- Cmd+W: close the current pane (asks for confirmation first)
-  { key = 'w', mods = 'CMD', action = act.CloseCurrentPane { confirm = true } },
+  -- Cmd+W: close the current pane straight away, without asking
+  { key = 'w', mods = 'CMD', action = act.CloseCurrentPane { confirm = false } },
 }
 
 -- Ctrl+1 to Ctrl+8: go to that tab (added to the same config.keys list)
