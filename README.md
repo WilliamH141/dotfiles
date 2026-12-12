@@ -90,10 +90,17 @@ These can't be stored in the repo:
 VS Code extensions and npm packages aren't tracked automatically; add them with
 `brew bundle add --vscode <id>` or `--npm <name>` and `--file ~/dotfiles/brew/Brewfile`.
 
-Commit and push on one Mac, then on the other:
+Commit and push on one Mac, then on the other run:
 
 ```zsh
-cd ~/dotfiles && git pull
-brew bundle --file brew/Brewfile
-stow --no-folding */
+dotupdate
+```
+
+It gets the latest version, installs only what's missing and links the configs. If a real
+file is in the way, it's kept next to the new one as `<name>.backup-<date>`.
+
+If that Mac's setup is older than `dotupdate`, run this once in the built-in Terminal app:
+
+```zsh
+cd ~/dotfiles && git stash && git pull && ./update.sh
 ```

@@ -44,6 +44,9 @@ brew() {
   return 0
 }
 
+# Update this Mac from the dotfiles repo
+alias dotupdate="$HOME/dotfiles/update.sh"
+
 # fzf: Ctrl-R history, Ctrl-T files (Alt-C is unbound; AeroSpace uses Alt, use `z` to cd)
 if command -v fzf >/dev/null; then
   source <(fzf --zsh)
