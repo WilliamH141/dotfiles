@@ -1,0 +1,63 @@
+# look
+
+font-family = JetBrains Mono
+font-size = 13
+theme = TokyoNight Night
+window-padding-x = 12
+window-padding-y = 12
+macos-titlebar-style = hidden
+
+
+# keyboard
+
+# left option = alt (option+arrows jump words), right option still types symbols
+macos-option-as-alt = left
+
+# cmd+left = start of line. ctrl+a is the tmux prefix, so send it twice
+keybind = super+arrow_left=text:\x01\x01
+
+
+# start in tmux
+
+# zsh -i so brew tools are on PATH, attach to "main" or create it, plain zsh if no tmux
+command = /bin/zsh -lic 'command -v tmux >/dev/null && exec tmux new-session -A -s main; exec zsh -l'
+
+
+# tmux keys (\x01 = ctrl+a, the prefix, then the tmux key)
+
+keybind = super+d=text:\x01\\
+keybind = super+shift+d=text:\x01-
+keybind = super+h=text:\x01h
+keybind = super+j=text:\x01j
+keybind = super+k=text:\x01k
+keybind = super+l=text:\x01l
+
+# resize with letters, cmd+ctrl+arrows make macos beep
+keybind = super+ctrl+h=text:\x01H
+keybind = super+ctrl+j=text:\x01J
+keybind = super+ctrl+k=text:\x01K
+keybind = super+ctrl+l=text:\x01L
+
+keybind = super+shift+enter=text:\x01z
+keybind = super+t=text:\x01c
+keybind = super+shift+t=text:\x01t
+keybind = super+o=text:\x01o
+
+# replaces ghostty's "next search match"
+keybind = super+g=text:\x01g
+
+keybind = super+w=text:\x01x
+keybind = super+shift+w=text:\x01&
+keybind = ctrl+tab=text:\x01`
+keybind = ctrl+grave_accent=text:\x01\t
+keybind = ctrl+shift+tab=text:\x01S
+
+keybind = super+digit_1=text:\x011
+keybind = super+digit_2=text:\x012
+keybind = super+digit_3=text:\x013
+keybind = super+digit_4=text:\x014
+keybind = super+digit_5=text:\x015
+keybind = super+digit_6=text:\x016
+keybind = super+digit_7=text:\x017
+keybind = super+digit_8=text:\x018
+keybind = super+digit_9=text:\x019
