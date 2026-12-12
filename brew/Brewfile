@@ -1,66 +1,49 @@
 tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae"
-tap "mongodb/brew", trusted: true
 tap "nikitabobko/tap"
-tap "saffsanity/sill"
 # Official Amazon AWS command-line interface
 brew "awscli"
-# Dependency manager for Cocoa projects
-brew "cocoapods"
-# General-purpose scripting language
-brew "php"
-# Dependency Manager for PHP
-brew "composer"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
-# Banner-like program prints strings as ASCII art
-brew "figlet"
+# Command-line fuzzy finder written in Go
+brew "fzf"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
 brew "git"
 # Customizable window borders (used with AeroSpace)
-brew "felixkratz/formulae/borders"
-# Quickly rewrite git repository history
-brew "git-filter-repo"
+brew "felixkratz/formulae/borders", trusted: true
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Command-line JSON processor (Claude Code status line and WezTerm hook)
+brew "jq"
 # NCurses Disk Usage
 brew "ncdu"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
-# Generic machine emulator and virtualizer
-brew "qemu"
 # Tools for and transforming and inspecting PDF files
 brew "qpdf"
-# GNU compiler collection for riscv64-elf
-brew "riscv64-elf-gcc"
 # Command-line tool to customize Spotify client
 brew "spicetify-cli"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
-# JavaScript package manager
-brew "yarn"
-# High-performance, schema-free, document-oriented database
-brew "mongodb/brew/mongodb-community"
-cask "nikitabobko/tap/aerospace"
-# Chromium based browser
-cask "arc"
-cask "font-hack-nerd-font"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# Tiling window manager
+cask "nikitabobko/tap/aerospace", trusted: true
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
-# Orchestrates virtual Ubuntu instances
-cask "multipass"
+# Markdown knowledge base
+cask "obsidian"
 # Control your tools with a few keystrokes
 cask "raycast"
-# Tool that provides consistent, highly configurable symbols for apps
-cask "sf-symbols"
-# Streams windows to an iPhone or iPad with touch, Pencil and keyboard control
-cask "saffsanity/sill/sill", trusted: true
+# Code editor; provides the `code` command for the extensions below and for git
+cask "visual-studio-code"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
-cask "wezterm"
+cask "wezterm@nightly"
 vscode "angular.ng-template"
 vscode "bradlc.vscode-tailwindcss"
 vscode "csstools.postcss"
@@ -100,9 +83,5 @@ vscode "vscjava.vscode-java-dependency"
 vscode "vscjava.vscode-java-pack"
 vscode "vscjava.vscode-java-test"
 vscode "vscjava.vscode-maven"
-npm "@angular/cli"
-npm "@anthropic-ai/claude-code"
-npm "@expo/ngrok"
 npm "@opencode/cli"
-npm "corepack"
 npm "pnpm"
