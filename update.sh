@@ -41,7 +41,7 @@ main() {
       mv "$target" "$target.backup-$stamp" || stop "couldn't move $target aside."
       echo "Kept your old file as $target.backup-$stamp"
     fi
-  done < <(git ls-files -- '*/*' ':!brew')
+  done < <(git ls-files -- '*/*' ':!brew' ':!tmux/CHEATSHEET.md' ':!tmux/.stow-local-ignore')
   stow --no-folding --target="$HOME" */ || stop "couldn't link the configs."
 
   [ -z "$failed" ] || stop "configs are linked, but some packages failed to install (see above). Run this again to retry."
