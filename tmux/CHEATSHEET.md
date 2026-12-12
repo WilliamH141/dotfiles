@@ -81,8 +81,8 @@ Closing the last window of a session switches you to another session instead of 
 Windows name themselves after what's running: the folder name when it's just the shell,
 `claude` for Claude Code, otherwise the program (lazygit, node for `npm run`, and so on).
 
-An orange dot before a window's name means Claude Code finished there. It goes away
-when you visit the window.
+An orange dot before a window's name means Claude Code finished there or needs your
+input. It goes away when you visit the window.
 
 ## Panes (splits inside a window)
 

@@ -9,11 +9,9 @@ event="${1:-done}"
 in_tmux=""
 if [ -n "$TMUX_PANE" ] && command -v tmux >/dev/null 2>&1; then
   in_tmux=1
-  # tmux dot, unless i'm looking at the window
-  if [ "$event" = done ]; then
-    seen=$(tmux display -p -t "$TMUX_PANE" '#{&&:#{window_active},#{session_attached}}' 2>/dev/null)
-    [ "$seen" = 1 ] || tmux set -w -t "$TMUX_PANE" @claude_done 1 2>/dev/null
-  fi
+  # tmux dot (finished or needs input), unless i'm looking at the window
+  seen=$(tmux display -p -t "$TMUX_PANE" '#{&&:#{window_active},#{session_attached}}' 2>/dev/null)
+  [ "$seen" = 1 ] || tmux set -w -t "$TMUX_PANE" @claude_done 1 2>/dev/null
   id="tmux${TMUX_PANE#%}"
 else
   [ -n "$WEZTERM_PANE" ] || exit 0   # not in wezterm
