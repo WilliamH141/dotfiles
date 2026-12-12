@@ -58,6 +58,9 @@ fi
 # zoxide: smarter cd (use `z`)
 command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 
+# lazygit: use the dotfiles config (macos default is ~/Library/Application Support/lazygit)
+export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
+
 # Starship prompt (its default location is ~/.config/starship.toml, so point it at ours)
 export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 command -v starship >/dev/null && eval "$(starship init zsh)"
