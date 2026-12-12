@@ -14,16 +14,20 @@ brew "composer"
 brew "ffmpeg"
 # Banner-like program prints strings as ASCII art
 brew "figlet"
+# Command-line fuzzy finder written in Go
+brew "fzf"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
 brew "git"
 # Customizable window borders (used with AeroSpace)
-brew "felixkratz/formulae/borders"
+brew "felixkratz/formulae/borders", trusted: true
 # Quickly rewrite git repository history
 brew "git-filter-repo"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Command-line JSON processor (Claude Code status line and WezTerm hook)
+brew "jq"
 # NCurses Disk Usage
 brew "ncdu"
 # PDF rendering library (based on the xpdf-3.0 code base)
@@ -42,25 +46,32 @@ brew "starship"
 brew "stow"
 # JavaScript package manager
 brew "yarn"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
 # High-performance, schema-free, document-oriented database
 brew "mongodb/brew/mongodb-community"
-cask "nikitabobko/tap/aerospace"
-# Chromium based browser
-cask "arc"
+# Tiling window manager
+cask "nikitabobko/tap/aerospace", trusted: true
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
 # Orchestrates virtual Ubuntu instances
 cask "multipass"
+# Markdown knowledge base
+cask "obsidian"
 # Control your tools with a few keystrokes
 cask "raycast"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
 # Streams windows to an iPhone or iPad with touch, Pencil and keyboard control
 cask "saffsanity/sill/sill", trusted: true
+# Code editor; provides the `code` command for the extensions below and for git
+cask "visual-studio-code"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
-cask "wezterm"
+cask "wezterm@nightly"
 vscode "angular.ng-template"
 vscode "bradlc.vscode-tailwindcss"
 vscode "csstools.postcss"
@@ -101,7 +112,6 @@ vscode "vscjava.vscode-java-pack"
 vscode "vscjava.vscode-java-test"
 vscode "vscjava.vscode-maven"
 npm "@angular/cli"
-npm "@anthropic-ai/claude-code"
 npm "@expo/ngrok"
 npm "@opencode/cli"
 npm "corepack"
