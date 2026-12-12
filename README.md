@@ -4,7 +4,9 @@ My personal macOS config files for:
 - **AeroSpace** — tiling window manager
 - **JankyBorders** — window borders for AeroSpace
 - **WezTerm** — terminal emulator
-- **Claude Code** — user settings, status line and the hook that signals WezTerm
+- **Ghostty** — terminal emulator that always opens in tmux
+- **tmux** — terminal multiplexer (shortcuts in [tmux/CHEATSHEET.md](tmux/CHEATSHEET.md))
+- **Claude Code** — user settings, status line and the hook that signals WezTerm and tmux
 - **Starship** — shell prompt
 - **Zsh** — shell config and aliases
 - **Git** — global git config and ignore
@@ -71,6 +73,8 @@ These can't be stored in the repo:
 - **Claude Code:** `curl -fsSL https://claude.ai/install.sh | bash`, then run `claude` to
   sign in. Allow notifications for WezTerm when macOS asks.
 - **GitHub:** `gh auth login`
+- **tmux:** run `tmux` once. The first start downloads its plugins (tpm, the theme,
+  resurrect, continuum and yank), so it takes a few seconds.
 - **Key repeat** (log out and in afterwards):
 
   ```zsh

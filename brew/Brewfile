@@ -2,6 +2,8 @@ tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae"
 tap "nikitabobko/tap"
 # Official Amazon AWS command-line interface
 brew "awscli"
+# Newer Bash (the tmux Tokyo Night theme needs Bash 4 or later)
+brew "bash"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # Command-line fuzzy finder written in Go
@@ -16,24 +18,32 @@ brew "felixkratz/formulae/borders", trusted: true
 brew "node"
 # Command-line JSON processor (Claude Code status line and WezTerm hook)
 brew "jq"
+# Terminal UI for git (tmux: prefix g)
+brew "lazygit"
 # NCurses Disk Usage
 brew "ncdu"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Tools for and transforming and inspecting PDF files
 brew "qpdf"
+# Session manager for tmux, using zoxide folders (tmux: prefix o)
+brew "sesh"
 # Command-line tool to customize Spotify client
 brew "spicetify-cli"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
+# Terminal multiplexer
+brew "tmux"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Tiling window manager
 cask "nikitabobko/tap/aerospace", trusted: true
 # Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
 # Markdown knowledge base
 cask "obsidian"
 # Control your tools with a few keystrokes
