@@ -53,12 +53,61 @@ local function track_pane(tab, active_id)
   end
 end
 
+-- Ctrl+Tab outside tmux: jump back to the pane I was in before (in this tab)
+local go_to_previous_pane = wezterm.action_callback(function(window, pane)
+  local tab = window:active_tab()
+  track_pane(tab, pane:pane_id())
+  local prev = wezterm.GLOBAL.pane_prev[tostring(tab:tab_id())]
+  if not prev then return end
+  for _, p in ipairs(tab:panes()) do
+    if p:pane_id() == prev then
+      p:activate()
+      track_pane(tab, prev)
+      return
+    end
+  end
+end)
+
+-- tmux: when the pane is running tmux, some shortcuts are passed on to tmux
+-- instead. True if the program in the foreground of this pane is tmux.
+local function running_tmux(pane)
+  local name = pane:get_foreground_process_name() or ''
+  return name:match('[^/]*$'):match('^tmux') ~= nil
+end
+
+-- In tmux: send the tmux prefix (Ctrl+Space, which is the byte \x00) then tmux_key.
+-- Not in tmux: do the normal WezTerm action instead.
+local function tmux_or(tmux_key, wezterm_action)
+  return wezterm.action_callback(function(window, pane)
+    if running_tmux(pane) then
+      window:perform_action(act.SendString('\x00' .. tmux_key), pane)
+    else
+      window:perform_action(wezterm_action, pane)
+    end
+  end)
+end
+
+-- Shortcuts marked "In tmux" below send Ctrl+Space and a key to tmux instead.
 config.keys = {
   -- Cmd+D: split into left/right panes (new pane on the right, same directory)
-  { key = 'd', mods = 'CMD', action = act.SplitHorizontal { domain = 'CurrentPaneDomain' } },
+  -- In tmux: Prefix \ (split left/right)
+  { key = 'd', mods = 'CMD', action = tmux_or('\\', act.SplitHorizontal { domain = 'CurrentPaneDomain' }) },
 
   -- Cmd+Shift+D: split into top/bottom panes (new pane below, same directory)
-  { key = 'd', mods = 'CMD|SHIFT', action = act.SplitVertical { domain = 'CurrentPaneDomain' } },
+  -- In tmux: Prefix - (split top/bottom)
+  { key = 'd', mods = 'CMD|SHIFT', action = tmux_or('-', act.SplitVertical { domain = 'CurrentPaneDomain' }) },
+
+  -- Cmd+H: hide WezTerm (the macOS default). In tmux: Prefix h (pane to the left)
+  { key = 'h', mods = 'CMD', action = tmux_or('h', act.HideApplication) },
+
+  -- Cmd+J: passed to the program as normal. In tmux: Prefix j (pane below)
+  { key = 'j', mods = 'CMD', action = tmux_or('j', act.SendKey { key = 'j', mods = 'CMD' }) },
+
+  -- Cmd+K: clear the scrollback (WezTerm default). In tmux: Prefix k (pane above)
+  { key = 'k', mods = 'CMD', action = tmux_or('k', act.ClearScrollback 'ScrollbackOnly') },
+
+  -- Cmd+L: passed to the program as normal. In tmux: Prefix l (pane to the right)
+  { key = 'l', mods = 'CMD', action = tmux_or('l', act.SendKey { key = 'l', mods = 'CMD' }) },
 
   -- Cmd+[: go to the previous pane
   { key = '[', mods = 'CMD', action = act.ActivatePaneDirection 'Prev' },
@@ -70,25 +119,16 @@ config.keys = {
   { key = 's', mods = 'CMD|SHIFT', action = act.PaneSelect { mode = 'SwapWithActive' } },
 
   -- Cmd+Shift+Enter: zoom the current pane to full size, or back to normal
-  { key = 'Enter', mods = 'CMD|SHIFT', action = act.TogglePaneZoomState },
+  -- In tmux: Prefix z (zoom the tmux pane)
+  { key = 'Enter', mods = 'CMD|SHIFT', action = tmux_or('z', act.TogglePaneZoomState) },
 
   -- Ctrl+Tab: jump back to the pane I was in before (in this tab); again flips back
-  { key = 'Tab', mods = 'CTRL', action = wezterm.action_callback(function(window, pane)
-      local tab = window:active_tab()
-      track_pane(tab, pane:pane_id())
-      local prev = wezterm.GLOBAL.pane_prev[tostring(tab:tab_id())]
-      if not prev then return end
-      for _, p in ipairs(tab:panes()) do
-        if p:pane_id() == prev then
-          p:activate()
-          track_pane(tab, prev)
-          return
-        end
-      end
-    end) },
+  -- In tmux: Prefix Tab (last tmux pane)
+  { key = 'Tab', mods = 'CTRL', action = tmux_or('\t', go_to_previous_pane) },
 
   -- Ctrl+backtick: jump back to the previously used tab
-  { key = '`', mods = 'CTRL', action = act.ActivateLastTab },
+  -- In tmux: Prefix ` (last tmux window)
+  { key = '`', mods = 'CTRL', action = tmux_or('`', act.ActivateLastTab) },
 
   -- Cmd+Shift+R: rename the current tab (empty name = back to the folder name)
   { key = 'r', mods = 'CMD|SHIFT', action = act.PromptInputLine {
@@ -103,12 +143,13 @@ config.keys = {
 }
 
 -- Ctrl+1 to Ctrl+8: go to that tab (added to the same config.keys list)
+-- In tmux: Prefix 1 to 8 (tmux window 1 to 8)
 for i = 1, 8 do
-  table.insert(config.keys, { key = tostring(i), mods = 'CTRL', action = act.ActivateTab(i - 1) })
+  table.insert(config.keys, { key = tostring(i), mods = 'CTRL', action = tmux_or(tostring(i), act.ActivateTab(i - 1)) })
 end
 
--- Ctrl+9: go to the last tab, like a browser
-table.insert(config.keys, { key = '9', mods = 'CTRL', action = act.ActivateTab(-1) })
+-- Ctrl+9: go to the last tab, like a browser. In tmux: Prefix 9 (tmux window 9)
+table.insert(config.keys, { key = '9', mods = 'CTRL', action = tmux_or('9', act.ActivateTab(-1)) })
 
 -- Claude Code alerts --------------------------------------------------------
 -- The Claude Code hooks (~/.claude/hooks/wezterm-notify.sh) set the user
