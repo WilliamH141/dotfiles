@@ -20,7 +20,7 @@ keybind = super+arrow_left=text:\x01\x01
 # start in tmux
 
 # zsh -i so brew tools are on PATH, reopen the last used session or create "main", plain zsh if no tmux
-command = /bin/zsh -lic 'command -v tmux >/dev/null || exec zsh -l; tmux attach || tmux new-session -s main'
+command = /bin/zsh -lic 'command -v tmux >/dev/null || exec zsh -l; exec ~/.config/tmux/scripts/start.sh'
 
 
 # tmux keys (\x01 = ctrl+a, the prefix, then the tmux key)
