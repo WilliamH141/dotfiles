@@ -13,18 +13,6 @@ command -v fnm >/dev/null &&
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 export PATH="$HOME/.local/bin:$PATH"
 
-# Angular CLI autocompletion. Running ng is slow, so its output is saved to a file once
-# (delete the file to refresh it)
-if command -v ng >/dev/null; then
-  ng_completion="$HOME/.cache/zsh/ng-completion.zsh"
-  if [[ ! -s "$ng_completion" ]]; then
-    mkdir -p "${ng_completion:h}"
-    ng completion script > "$ng_completion"
-  fi
-  source "$ng_completion"
-  unset ng_completion
-fi
-
 # Keep the Brewfile in step with brew install/uninstall. Only the packages named in
 # the command are added or removed, so one Mac can't wipe out another Mac's entries.
 brew() {
