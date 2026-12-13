@@ -29,6 +29,19 @@ main() {
     brew fetch --cask wezterm@nightly && brew uninstall --cask wezterm || stop "couldn't replace the old WezTerm."
   fi
   local failed=""
+
+  # Node comes from fnm. This is before the Brewfile so its npm packages land in fnm's Node.
+  local node_major=26 node_bin="$HOME/.local/share/fnm/aliases/default/bin"
+  brew list fnm >/dev/null 2>&1 || brew install fnm || stop "couldn't install fnm."
+  if [[ "$("$node_bin/node" -v 2>/dev/null)" != "v$node_major."* ]]; then
+    { fnm install "$node_major" && fnm default "$node_major"; } || stop "couldn't install Node $node_major."
+  fi
+  export PATH="$node_bin:$PATH"
+  # corepack provides yarn and pnpm (Node 26 doesn't include it). pnpm stays on version 10.
+  if [ ! -x "$node_bin/corepack" ]; then
+    { npm install -g corepack && corepack enable yarn pnpm && corepack install -g pnpm@10; } || failed=1
+  fi
+
   brew bundle --no-upgrade --file="$here/brew/Brewfile" || failed=1
 
   # 3. Link the configs, moving aside any real file that's in the way

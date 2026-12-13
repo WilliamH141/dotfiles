@@ -6,10 +6,9 @@ fi
 # Tab completion (must come before anything that registers completions)
 autoload -Uz compinit && compinit
 
-# nvm (optional: without it, Homebrew's node is used)
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+# fnm: picks the Node version, and switches by itself in folders with a .nvmrc
+command -v fnm >/dev/null &&
+  eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
 
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 export PATH="$HOME/.local/bin:$PATH"
