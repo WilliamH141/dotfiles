@@ -9,8 +9,8 @@ New panes and windows open in the folder you're in.
 
 ## Ghostty shortcuts (no prefix needed)
 
-Ghostty opens straight into the tmux session you used last, or makes one called "main" if
-tmux isn't running. These Ghostty keys press the tmux prefix for you.
+Ghostty opens straight into the tmux session you used last. A second window (Cmd+N) opens the
+last one that isn't open yet. If there isn't one, it makes a new one called "main" (then "main-2"). These Ghostty keys press the tmux prefix for you.
 
 | Keys | Same as | What it does |
 | --- | --- | --- |
@@ -21,9 +21,9 @@ tmux isn't running. These Ghostty keys press the tmux prefix for you.
 | Cmd+Shift+Enter | Prefix z | Zoom the pane, press again to unzoom |
 | Cmd+T | Prefix c | New window |
 | Cmd+Shift+T | Prefix t | Show or hide the floating scratch terminal for this project |
-| Cmd+O | Prefix o | Open the project switcher (zoxide folders and open sessions) |
+| Cmd+O | Prefix o | Open or close the project switcher (zoxide folders and open sessions) |
 | Cmd+G | Prefix g | Open lazygit in a floating window |
-| Cmd+W | Prefix x | Close the pane. Instant at a shell prompt; asks y/n first if something is running (like Claude Code). Closing the last pane closes the window |
+| Cmd+W | Prefix x | Close the pane. Instant at a shell prompt; asks y/n first if something is running (like Claude Code or a background job). Closing the last pane closes the window |
 | Cmd+Shift+W | Prefix & | Close the whole window (tab), always asks y/n first |
 | Cmd+1 to Cmd+9 | Prefix 1 to 9 | Go to window 1 to 9 |
 | Ctrl+Tab | Prefix ` | Go back to the last window you were in |
@@ -54,16 +54,19 @@ running, they do their usual WezTerm job (shown in the last column).
 
 | Keys | What it does |
 | --- | --- |
-| Prefix o | Pick a project from a fuzzy list of your zoxide folders and open sessions. Opens it, or switches to it if it's already open. Type to filter, Enter to open, Esc to cancel |
-| Prefix s | List all sessions and windows to switch between |
+| Prefix o | Pick a project from a fuzzy list of your zoxide folders and open sessions. Opens it, or switches to it if it's already open. If another open project has the same name, the parent folder is added (home/api). Type to filter, Enter to open, Esc or Prefix o again to cancel |
+| Prefix s | List all sessions to switch between (Prefix w lists their windows too) |
 | Prefix S | Switch to the last session (project) you were in; press again to flip back |
-| Prefix t | Show or hide a floating scratch terminal for this project. It's its own session ("scratch-" plus the project's name), so what you ran there is still there next time. Prefix t inside it hides it; typing `exit` closes it for good |
+| Prefix t | Show or hide a floating scratch terminal for this project. It's its own session ("scratch@" plus the project's name), so what you ran there is still there next time. Prefix t inside it hides it; typing `exit` closes it for good. Closing the project closes its scratch too, and stops anything running in it |
 | Prefix $ | Rename this session |
 | Prefix d | Detach: leave tmux, which keeps running in the background (`tmux attach` to come back) |
 | Prefix Ctrl+s | Save all sessions now (they're also saved every 15 minutes) |
 | Prefix Ctrl+r | Restore the last saved sessions (happens by itself when tmux starts) |
 
 Closing the last window of a session switches you to another session instead of leaving tmux.
+
+Inside scratch, Prefix o hides scratch and then opens the project list. The other keys that switch or
+rename projects (Prefix s, S, w and $) only tell you to hide scratch first.
 
 ## Windows (the tabs in the top bar)
 
@@ -84,6 +87,9 @@ Windows name themselves after what's running: the folder name when it's just the
 An orange dot before a window's name means Claude Code finished there or needs your
 input. It goes away when you visit the window.
 
+If that happens in another project, its name shows in the top bar on the right, like "● api".
+Press Cmd+O to go there. It goes away once you visit the window.
+
 ## Panes (splits inside a window)
 
 | Keys | What it does |
@@ -94,7 +100,7 @@ input. It goes away when you visit the window.
 | Prefix H / J / K / L | Resize towards the left / down / up / right. Keep pressing the letter to keep resizing |
 | Prefix z | Zoom the pane to fill the window, press again to unzoom |
 | Prefix Tab | Go back to the last pane you were in |
-| Prefix x | Close this pane. Closes straight away at a shell prompt; asks y/n first if something else is running (like Claude Code or a script) |
+| Prefix x | Close this pane. Closes straight away at a shell prompt; asks y/n first if something is running (like Claude Code, a script or a background job) |
 | Prefix Space | Rearrange the panes into the next layout (press again to cycle through layouts) |
 | Prefix q | Show pane numbers; press a number to jump to that pane |
 
