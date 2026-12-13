@@ -12,6 +12,8 @@ brew "fzf"
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Easier to read git diffs
+brew "git-delta"
 # Customizable window borders (used with AeroSpace)
 brew "felixkratz/formulae/borders", trusted: true
 # Node version manager (update.sh installs Node itself)
