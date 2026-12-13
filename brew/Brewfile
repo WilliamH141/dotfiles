@@ -38,6 +38,10 @@ brew "stow"
 brew "tmux"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
+# Suggests commands from your history as you type
+brew "zsh-autosuggestions"
+# Colours commands as you type
+brew "zsh-syntax-highlighting"
 # Tiling window manager
 cask "nikitabobko/tap/aerospace", trusted: true
 # Monospaced coding face with a tall lowercase and programming ligatures

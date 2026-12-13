@@ -14,8 +14,17 @@ export NVM_DIR="$HOME/.nvm"
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 export PATH="$HOME/.local/bin:$PATH"
 
-# Load Angular CLI autocompletion.
-command -v ng >/dev/null && source <(ng completion script)
+# Angular CLI autocompletion. Running ng is slow, so its output is saved to a file once
+# (delete the file to refresh it)
+if command -v ng >/dev/null; then
+  ng_completion="$HOME/.cache/zsh/ng-completion.zsh"
+  if [[ ! -s "$ng_completion" ]]; then
+    mkdir -p "${ng_completion:h}"
+    ng completion script > "$ng_completion"
+  fi
+  source "$ng_completion"
+  unset ng_completion
+fi
 
 # Keep the Brewfile in step with brew install/uninstall. Only the packages named in
 # the command are added or removed, so one Mac can't wipe out another Mac's entries.
@@ -64,3 +73,14 @@ export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
 # Starship prompt (its default location is ~/.config/starship.toml, so point it at ours)
 export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# Grey suggestions from history as you type (right arrow accepts)
+[[ -f "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] &&
+  source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+
+# Secrets and settings for this Mac only (never goes in the dotfiles repo)
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# Colour commands as you type (has to stay last)
+[[ -f "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&
+  source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
