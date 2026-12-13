@@ -19,8 +19,8 @@ keybind = super+arrow_left=text:\x01\x01
 
 # start in tmux
 
-# zsh -i so brew tools are on PATH, attach to "main" or create it, plain zsh if no tmux
-command = /bin/zsh -lic 'command -v tmux >/dev/null && exec tmux new-session -A -s main; exec zsh -l'
+# zsh -i so brew tools are on PATH, reopen the last used session or create "main", plain zsh if no tmux
+command = /bin/zsh -lic 'command -v tmux >/dev/null || exec zsh -l; tmux attach || tmux new-session -s main'
 
 
 # tmux keys (\x01 = ctrl+a, the prefix, then the tmux key)
