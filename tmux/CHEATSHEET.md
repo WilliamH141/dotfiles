@@ -9,8 +9,8 @@ New panes and windows open in the folder you're in.
 
 ## Ghostty shortcuts (no prefix needed)
 
-Ghostty always opens straight into the tmux session called "main" (it makes it if
-it doesn't exist yet). These Ghostty keys press the tmux prefix for you.
+Ghostty opens straight into the tmux session you used last, or makes one called "main" if
+tmux isn't running. These Ghostty keys press the tmux prefix for you.
 
 | Keys | Same as | What it does |
 | --- | --- | --- |
@@ -109,7 +109,8 @@ The pane you're in has a bright blue border.
 | / and ? | Search down / up in copy mode (n for the next match) |
 | v | Start selecting |
 | y | Copy the selection to the macOS clipboard and leave copy mode |
-| q or Esc | Leave copy mode |
+| Esc | Clear the selection but stay in copy mode |
+| q | Leave copy mode |
 | Prefix ] | Paste the last thing copied in tmux |
 | Prefix y | Copy the current command line to the clipboard |
 | Prefix Y | Copy the pane's current folder path to the clipboard |
@@ -120,6 +121,7 @@ The pane you're in has a bright blue border.
 - Drag a border to resize panes.
 - Scroll to go back through the output.
 - Drag to select text. It's copied to the clipboard when you let go.
+- In Claude Code, let go inside its pane or it won't copy. The highlight stays until you click.
 
 ## Tools
 
