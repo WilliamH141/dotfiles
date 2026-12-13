@@ -46,13 +46,51 @@ alias dotupdate="$HOME/dotfiles/update.sh"
 # fzf: Ctrl-R history, Ctrl-T files (Alt-C is unbound; AeroSpace uses Alt, use `z` to cd)
 if command -v fzf >/dev/null; then
   source <(fzf --zsh)
+  # file search: include folders, skip system, app and generated ones
+  fzf_skip=(
+    Library Applications 'Photos Library.photoslibrary' .Trash .cache .npm .local .vscode
+    .cargo .rustup .nuget .dotnet .net .gem .expo .codex .copilot
+    .git node_modules Pods vendor .next .venv venv __pycache__ bin obj dist build
+  )
+  export FZF_DEFAULT_OPTS="--walker=file,dir,hidden --walker-skip='${(j:,:)fzf_skip}'"
+  unset fzf_skip
   bindkey -r '\ec'
   bindkey -M viins -r '\ec'
   bindkey -M vicmd -r '\ec'
 fi
 
 # zoxide: smarter cd (use `z`)
-command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+if command -v zoxide >/dev/null; then
+  eval "$(zoxide init zsh)"
+  # no match: search the same folders with fzf, which can skip letters (`z dt` finds dotfiles)
+  z() {
+    local dir
+    __zoxide_z "$@" 2>/dev/null && return
+    dir=$(zoxide query --list --exclude "$PWD" | fzf --height=40% --reverse --exit-0 --query "$*")
+    case $? in
+      0) cd "$dir" ;;
+      1) echo "z: no folder found for '$*'" >&2; return 1 ;;
+      *) return 1 ;;
+    esac
+  }
+fi
+
+# eza: ls with colours and icons (`command ls` for the original)
+if command -v eza >/dev/null; then
+  alias ls="eza --icons=auto --group-directories-first"
+  alias ll="ls --long --all --git"
+fi
+
+# yazi: file manager. `y` opens it, and quitting with q leaves you in the folder you ended up in
+y() {
+  local tmp dir
+  tmp=$(mktemp -t yazi-cwd) || return
+  yazi "$@" --cwd-file="$tmp"
+  dir=$(<"$tmp")
+  rm -f -- "$tmp"
+  [[ -n "$dir" && "$dir" != "$PWD" && -d "$dir" ]] && cd -- "$dir"
+  return 0
+}
 
 # lazygit: use the dotfiles config (macos default is ~/Library/Application Support/lazygit)
 export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"

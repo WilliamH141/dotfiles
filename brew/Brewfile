@@ -4,6 +4,8 @@ tap "nikitabobko/tap"
 brew "awscli"
 # Newer Bash (the tmux Tokyo Night theme needs Bash 4 or later)
 brew "bash"
+# ls with colours and icons
+brew "eza"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # Command-line fuzzy finder written in Go
@@ -26,6 +28,8 @@ brew "lazygit"
 brew "poppler"
 # Tools for and transforming and inspecting PDF files
 brew "qpdf"
+# Search text inside files (`rg`, and S in yazi)
+brew "ripgrep"
 # Session manager for tmux, using zoxide folders (tmux: prefix o)
 brew "sesh"
 # Command-line tool to customize Spotify client
@@ -36,6 +40,8 @@ brew "starship"
 brew "stow"
 # Terminal multiplexer
 brew "tmux"
+# File manager for the terminal (`y`)
+brew "yazi"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Suggests commands from your history as you type

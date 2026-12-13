@@ -7,6 +7,7 @@ My macOS setup: one folder per app, linked into place with Stow.
 - **Ghostty** and **WezTerm** — terminals
 - **tmux** — panes and tabs ([shortcuts](tmux/CHEATSHEET.md))
 - **lazygit** — git in the terminal
+- **yazi** — file manager in the terminal
 - **Claude Code** — settings and status line
 - **Starship** — prompt
 - **Zsh** and **Git** — config

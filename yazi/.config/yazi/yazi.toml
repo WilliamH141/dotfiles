@@ -1,0 +1,5 @@
+# Enter opens text files and folders in VS Code (the default is vi)
+[opener]
+edit = [
+  { run = "code %s", desc = "VS Code", for = "unix" },
+]
