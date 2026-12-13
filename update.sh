@@ -38,8 +38,9 @@ main() {
   fi
   export PATH="$node_bin:$PATH"
   # corepack provides yarn and pnpm (Node 26 doesn't include it). pnpm stays on version 10.
-  if [ ! -x "$node_bin/corepack" ]; then
-    { npm install -g corepack && corepack enable yarn pnpm && corepack install -g pnpm@10; } || failed=1
+  # "enable" creates the pnpm command, so it's last: if a step fails, the next run tries again
+  if [ ! -x "$node_bin/pnpm" ]; then
+    { npm install -g corepack && corepack install -g pnpm@10 && corepack enable yarn pnpm; } || failed=1
   fi
 
   brew bundle --no-upgrade --file="$here/brew/Brewfile" || failed=1
@@ -55,7 +56,14 @@ main() {
       echo "Kept your old file as $target.backup-$stamp"
     fi
   done < <(git ls-files -- '*/*' ':!brew' ':!tmux/CHEATSHEET.md' ':!tmux/.stow-local-ignore')
-  stow --no-folding --target="$HOME" */ || stop "couldn't link the configs."
+  # Finder leaves .DS_Store files around, which would clash with the ones in the home folder
+  stow --no-folding --ignore='\.DS_Store' --target="$HOME" */ || stop "couldn't link the configs."
+
+  # 4. tmux and AeroSpace keep running, so have them read the new configs now
+  if tmux has-session 2>/dev/null; then
+    tmux source-file "$HOME/.config/tmux/tmux.conf" || echo "tmux couldn't reload its config (see above)."
+  fi
+  aerospace reload-config >/dev/null 2>&1 || true
 
   [ -z "$failed" ] || stop "configs are linked, but some packages failed to install (see above). Run this again to retry."
   echo; echo "Done. Open a new terminal window to use the changes."

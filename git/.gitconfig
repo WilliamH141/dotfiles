@@ -14,7 +14,8 @@
 [core]
 	excludesfile = ~/.gitignore_global
 	editor = code --wait
-	pager = delta
+	# LESS: git's own setting keeps diffs out of full screen, and then tmux can't scroll them
+	pager = LESS=RF delta
 [interactive]
 	diffFilter = delta --color-only
 [delta]

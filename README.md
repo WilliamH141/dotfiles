@@ -19,8 +19,8 @@ My macOS setup: one folder per app, linked into place with Stow.
 dotupdate
 ```
 
-Gets the latest version, installs what's missing and links the configs. Then open a new
-terminal tab.
+Gets the latest version, installs what's missing and links the configs. tmux and AeroSpace
+reload by themselves. Then open a new terminal tab, and press Cmd+Shift+, in Ghostty to reload it.
 
 ## Save a change
 
